@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momen Berharga | Visual Gallery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter untuk tampilan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-dark': '#0a0f1c', // Biru sangat gelap (hampir hitam)
+                        'brand-blue': '#2563EB', // Biru terang
+                        'brand-neon': '#ccff00', // Hijau stabilo
+                        'brand-light': '#ffffff', // Putih
+                        'brand-gray': '#f3f4f6', // Abu-abu terang untuk background
+                    },
+                    letterSpacing: {
+                        tighter: '-.04em',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Typography adjustments */
+        h1, h2, h3 {
+            letter-spacing: -0.03em;
+        }
+
+        /* Smooth Page Transitions */
+        #page-1, #page-2 {
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .page-hidden {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            width: 100%;
+            transform: translateY(20px);
+            visibility: hidden;
+        }
+        
+        .page-visible {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        /* Carousel Animation */
+        .carousel-container {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f3f4f6; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+        
+        /* Image hover effects */
+        .img-hover-zoom {
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .group:hover .img-hover-zoom {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-dark font-sans antialiased selection:bg-brand-neon selection:text-brand-dark overflow-x-hidden">
+
+    <!-- Background Music -->
+    <!-- Pastikan Anda memiliki folder 'audio' dan file 'background-music.mp3' di dalamnya -->
+    <audio id="bg-music" loop>
+        <source src="D:\FILE EDIT/STUDIO/Tri/20/lagu satu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ================= PAGE 1: HERO / GREETING ================= -->
+    <div id="page-1" class="page-visible min-h-screen p-4 md:p-6 flex flex-col">
+        <!-- Hero Card (Fluid dan Responsif) -->
+        <div class="flex-1 bg-brand-dark rounded-[2rem] md:rounded-[3rem] relative overflow-hidden flex flex-col justify-between p-6 md:p-12 lg:p-16">
+            
+            <!-- Background Image overlaying the dark card (Lokal) -->
+            <div class="absolute inset-0 z-0 opacity-40">
+                <!-- Pastikan Anda memiliki folder 'images' dan file 'hero-bg.jpg' di dalamnya -->
+                <img src="D:\FILE EDIT/STUDIO/Tri/20/5.jpeg" alt="Background Hero" class="w-full h-full object-cover filter blur-sm" onerror="this.src='https://placehold.co/2000x1000/0a0f1c/ffffff?text=Background+Hero'">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/80 to-transparent"></div>
+            </div>
+
+            <!-- Navbar inside Hero (Diperbarui tanpa menu) -->
+            <header class="relative z-10 flex justify-between items-center text-white w-full">
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 bg-brand-neon rounded-sm"></div>
+                    <span class="font-bold text-lg md:text-xl tracking-tight">Memoria<sup class="text-brand-blue">&reg;</sup></span>
+                </div>
+                <!-- Menu navigasi dihilangkan -->
+                <div class="text-xs md:text-sm font-medium bg-white/10 px-3 py-1.5 md:px-4 md:py-2 rounded-full backdrop-blur-md border border-white/20">
+                    Est. 2026
+                </div>
+            </header>
+
+            <!-- Main Greeting Text -->
+            <div class="relative z-10 mt-16 md:mt-0 max-w-4xl">
+                <div class="flex items-center gap-2 md:gap-3 mb-4 md:mb-6">
+                    <div class="w-2 h-2 bg-brand-neon"></div>
+                    <span class="text-brand-neon text-xs md:text-sm font-semibold tracking-wider uppercase">Sebuah Perjalanan</span>
+                </div>
+                <h1 class="text-white text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold leading-[1.1] tracking-tighter mb-6 md:mb-8">
+                    Menyimpan Momen <br>
+                    <span class="text-gray-400">Menjadi Kenangan</span> <br>
+                    Abadi.
+                </h1>
+                
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 md:gap-8 mt-8 md:mt-24">
+                    <div class="max-w-xs text-gray-400 text-sm md:text-base leading-relaxed">
+                        Sekarang tema nya LEGO, cari alesan kenapa LEGO. Klik tombol "Jelajahi Galeri" buat lebih lanjyyyuttt
+                    </div>
+                    <div class="flex">
+                        <button id="btn-explore" class="w-full sm:w-auto bg-brand-light text-brand-dark hover:bg-brand-neon transition-colors duration-300 font-semibold px-6 py-3 md:px-8 md:py-4 rounded-full flex items-center justify-center gap-2 group">
+                            Jelajahi Galeri
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 2: GALLERY & CONTENT ================= -->
+    <div id="page-2" class="page-hidden min-h-screen bg-brand-light">
+        
+        <!-- Sticky Header for Page 2 -->
+        <div class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100 px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-3 h-3 bg-brand-neon rounded-sm"></div>
+                <span class="font-bold text-base md:text-lg tracking-tight">Memoria</span>
+            </div>
+            <!-- Mute/Unmute Audio Button -->
+            <button id="btn-music" class="flex items-center gap-2 text-xs md:text-sm font-semibold hover:text-brand-blue transition-colors">
+                <span id="music-status" class="hidden sm:inline">Memutar Musik</span>
+                <svg id="icon-music-on" class="w-4 h-4 md:w-5 md:h-5 text-brand-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+            </button>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-24">
+            
+            <!-- Section: Big Statement -->
+            <div class="mb-16 md:mb-32">
+                <div class="flex items-center gap-2 mb-4 md:mb-6">
+                    <div class="w-2 h-2 bg-brand-blue"></div>
+                    <span class="text-xs md:text-sm font-bold uppercase tracking-wider text-gray-500">Tentang Galeri</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter leading-tight max-w-4xl">
+                    Tau ga kenapa <span class="text-gray-400">LEGO?</span> dari makna lego itu sendiri, yaitu "Bersama-sama kita bisa membangun sesuatu yang indah dan berarti. Saling menguatkan dari satu sama lain." <br> <span class="text-brand-blue">Dan itu juga makna dari hubungan kita.</span>
+                </h2>
+            </div>
+
+            <!-- Section: 4-Column Grid (Lokal) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-24 md:mb-32">
+                <!-- Foto 1 -->
+                <div class="rounded-2xl overflow-hidden aspect-[3/4] group relative bg-gray-100">
+                    <img src="D:\FILE EDIT/STUDIO/Tri/20/1.jpeg" class="w-full h-full object-cover img-hover-zoom filter contrast-125" alt="Grid 1" onerror="this.src='https://placehold.co/800x1067/f3f4f6/a1a1aa?text=Foto+1'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-medium text-sm md:text-base">ini aa</span>
+                    </div>
+                </div>
+                <!-- Foto 2 -->
+                <div class="rounded-2xl overflow-hidden aspect-[3/4] group relative bg-gray-100">
+                    <img src="D:\FILE EDIT/STUDIO/Tri/20/2.jpeg" class="w-full h-full object-cover img-hover-zoom filter contrast-125" alt="Grid 2" onerror="this.src='https://placehold.co/800x1067/f3f4f6/a1a1aa?text=Foto+2'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-medium text-sm md:text-base">ini aay</span>
+                    </div>
+                </div>
+                <!-- Foto 3 -->
+                <div class="rounded-2xl overflow-hidden aspect-[3/4] group relative bg-gray-100">
+                    <img src="D:\FILE EDIT/STUDIO/Tri/20/3.jpeg" class="w-full h-full object-cover img-hover-zoom filter contrast-125" alt="Grid 3" onerror="this.src='https://placehold.co/800x1067/f3f4f6/a1a1aa?text=Foto+3'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-medium text-sm md:text-base">ini kita berdua</span>
+                    </div>
+                </div>
+                <!-- Foto 4 -->
+                <div class="rounded-2xl overflow-hidden aspect-[3/4] group relative bg-gray-100">
+                    <img src="D:\FILE EDIT/STUDIO/Tri/20/4.jpeg" class="w-full h-full object-cover img-hover-zoom filter contrast-125" alt="Grid 4" onerror="this.src='https://placehold.co/800x1067/f3f4f6/a1a1aa?text=Foto+4'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-medium text-sm md:text-base">ini juga kita berdua</span>
+            
+                    </div>
+                </div> 
+            </div>
+            <!-- Section: Auto Carousel / Slider (Lokal) -->
+            <div class="mb-24 md:mb-32">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 md:mb-8 gap-4">
+                    <h3 class="text-xl md:text-2xl font-bold tracking-tight">Sorotan Utama</h3>
+                    <div class="flex gap-2">
+                        <button id="prev-slide" class="p-2 rounded-full bg-gray-100 hover:bg-brand-neon transition-colors"><svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+                        <button id="next-slide" class="p-2 rounded-full bg-gray-100 hover:bg-brand-neon transition-colors"><svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+                    </div>
+                </div>
+                
+                <div class="overflow-hidden rounded-2xl md:rounded-3xl bg-brand-gray relative">
+                    <!-- Ditambahkan cursor-grab dan select-none agar nyaman saat di-drag -->
+                    <div id="carousel-track" class="carousel-container h-[300px] sm:h-[400px] md:h-[600px] cursor-grab active:cursor-grabbing select-none">
+                        <!-- Slide 1 -->
+                        <div class="min-w-full h-full relative">
+                            <!-- Ditambahkan draggable="false" & pointer-events-none agar gambar tidak tercapture oleh browser saat mouse ditarik -->
+                            <img src="D:\FILE EDIT/STUDIO/Tri/20/71.jpg" draggable="false" class="w-full h-full object-cover pointer-events-none" alt="Slide 1" onerror="this.src='https://placehold.co/1600x900/e5e7eb/6b7280?text=Slide+1'">
+                            <div class="absolute bottom-4 left-4 md:bottom-8 md:left-8 bg-white/90 backdrop-blur px-4 py-2 md:px-6 md:py-3 rounded-lg md:rounded-xl shadow-lg">
+                                <p class="font-bold text-sm md:text-lg">LUCUKKK GAAAAAAAAAAAA</p>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="min-w-full h-full relative">
+                            <img src="D:\FILE EDIT/STUDIO/Tri/20/72.jpg" draggable="false" class="w-full h-full object-cover pointer-events-none" alt="Slide 2" onerror="this.src='https://placehold.co/1600x900/e5e7eb/6b7280?text=Slide+2'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: Pesan / Stats -->
+            <div class="border-t border-gray-200 pt-12 md:pt-16 mb-16 md:mb-24">
+                <div class="flex items-center gap-2 mb-8 md:mb-12">
+                    <div class="w-2 h-2 bg-brand-neon"></div>
+                    <span class="text-xs md:text-sm font-bold uppercase tracking-wider text-gray-500">Pesan & Angka</span>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+                    <!-- Stat 1 -->
+                    <div>
+                        <h4 class="text-4xl md:text-6xl font-bold tracking-tighter mb-2 md:mb-4 text-brand-dark">608<span class="text-brand-blue">+</span></h4>
+                        <div class="h-px w-full bg-gray-200 mb-2 md:mb-4"></div>
+                        <h5 class="font-bold mb-1 md:mb-2 text-sm md:text-base">Hari Bersama</h5>
+                        <p class="text-xs md:text-sm text-gray-500 leading-relaxed">Setiap hari adalah lembaran baru yang kita isi dengan tawa dan warna.</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div>
+                        <h4 class="text-4xl md:text-6xl font-bold tracking-tighter mb-2 md:mb-4 text-brand-dark">14.592<span class="text-brand-neon">+</span></h4>
+                        <div class="h-px w-full bg-gray-200 mb-2 md:mb-4"></div>
+                        <h5 class="font-bold mb-1 md:mb-2 text-sm md:text-base">Jam dilalui</h5>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div>
+                        <h4 class="text-4xl md:text-6xl font-bold tracking-tighter mb-2 md:mb-4 text-brand-dark">52.531.200<span class="text-brand-blue">+</span></h4>
+                        <div class="h-px w-full bg-gray-200 mb-2 md:mb-4"></div>
+                        <h5 class="font-bold mb-1 md:mb-2 text-sm md:text-base">Detik Dihabiskan Bersama</h5>
+                    </div>
+                    <!-- Message 1 -->
+                    <div class="sm:col-span-2 lg:col-span-2 bg-brand-gray p-6 md:p-8 rounded-2xl relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-16 h-16 md:w-24 md:h-24 bg-brand-neon rounded-full mix-blend-multiply opacity-20 blur-xl"></div>
+                        <h5 class="font-bold text-lg md:text-xl mb-2 md:mb-3">"Dari aa untuk aay."</h5>
+                        <p class="text-gray-600 leading-relaxed font-medium text-sm md:text-base">
+                            "20 bulan tidak sebentar yang dibayangkan, banyak waktu yang kita habiskan bersama. aa menikmati waktu waktu bersama aay, tidak pernah sedikit aa menyesal menghabiskan waktu bersama aay."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer (Diperbarui tanpa link sosmed) -->
+        <footer class="bg-brand-dark text-white rounded-t-[2rem] md:rounded-t-[3rem] px-4 md:px-6 py-12 md:py-20 mt-8 md:mt-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-brand-blue rounded-full mix-blend-screen opacity-10 filter blur-[100px]"></div>
+            
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 md:gap-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4 md:mb-6">
+                        <div class="w-2 h-2 bg-brand-neon"></div>
+                        <span class="text-xs md:text-sm font-bold uppercase tracking-wider text-gray-400">Penutup</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter">
+                        Lopyuuu <br> <span class="text-brand-neon">Ayangg.</span>
+                    </h2>
+                </div>
+                <div class="max-w-sm text-gray-400 text-xs md:text-sm">
+                    <p>Kita akan terus bersama dan menua bersama, aamiin. </p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto border-t border-white/10 mt-12 md:mt-16 pt-6 md:pt-8 flex justify-center text-xs md:text-sm text-gray-500">
+                <p>&copy; 2026 of June.</p>
+                <!-- Tautan sosial media dihilangkan -->
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script Logika -->
+    <script>
+        // 1. Logika Transisi Halaman (SPA Transition)
+        const btnExplore = document.getElementById('btn-explore');
+        const page1 = document.getElementById('page-1');
+        const page2 = document.getElementById('page-2');
+        const bgMusic = document.getElementById('bg-music');
+
+        btnExplore.addEventListener('click', () => {
+            // Sembunyikan Halaman 1
+            page1.classList.remove('page-visible');
+            page1.classList.add('page-hidden');
+            
+            // Tunggu sebentar untuk efek fade out, lalu munculkan Halaman 2
+            setTimeout(() => {
+                page1.style.display = 'none'; // Hilangkan dari flow dokumen
+                
+                page2.classList.remove('page-hidden');
+                page2.classList.add('page-visible');
+                
+                // Putar Musik (Auto-play diizinkan karena ada interaksi klik 'Jelajahi' dari user)
+                bgMusic.volume = 0.6;
+                bgMusic.play().catch(e => console.log("Audio play failed. Pastikan file audio tersedia lokal.", e));
+                
+            }, 600); // 600ms menyesuaikan durasi transition di CSS
+            
+            // Scroll otomatis ke atas
+            window.scrollTo(0, 0);
+        });
+
+        // 2. Logika Kontrol Musik
+        const btnMusic = document.getElementById('btn-music');
+        const musicStatus = document.getElementById('music-status');
+        let isPlaying = true;
+
+        btnMusic.addEventListener('click', () => {
+            if(isPlaying) {
+                bgMusic.pause();
+                musicStatus.textContent = "Musik Berhenti";
+                musicStatus.classList.replace('text-gray-800', 'text-gray-400');
+                btnMusic.querySelector('svg').classList.replace('text-brand-neon', 'text-gray-400');
+            } else {
+                bgMusic.play();
+                musicStatus.textContent = "Memutar Musik";
+                musicStatus.classList.replace('text-gray-400', 'text-gray-800');
+                btnMusic.querySelector('svg').classList.replace('text-gray-400', 'text-brand-neon');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 3. Logika Carousel (Hold & Geser Perlahan)
+        const track = document.getElementById('carousel-track');
+        const btnNext = document.getElementById('next-slide');
+        const btnPrev = document.getElementById('prev-slide');
+        let currentIndex = 0;
+        const slidesCount = track.children.length;
+        let autoSlideInterval;
+
+        // Variabel untuk Drag & Geser
+        let isDragging = false;
+        let startX = 0;
+        let currentX = 0;
+        let trackWidth = 0;
+
+        // Fungsi memperbarui tampilan slider setelah dilepas (Snap to slide)
+        function updateSlider() {
+            // Kembalikan efek transisi (smooth) setelah drag dilepas
+            track.style.transition = 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)';
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex === slidesCount - 1) ? 0 : currentIndex + 1;
+            updateSlider();
+            resetAutoSlide();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex === 0) ? slidesCount - 1 : currentIndex - 1;
+            updateSlider();
+            resetAutoSlide();
+        }
+
+        btnNext.addEventListener('click', nextSlide);
+        btnPrev.addEventListener('click', prevSlide);
+
+        // --- Logika Auto Slide ---
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                if (page2.classList.contains('page-visible')) {
+                    currentIndex = (currentIndex === slidesCount - 1) ? 0 : currentIndex + 1;
+                    updateSlider();
+                }
+            }, 5000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        startAutoSlide();
+
+        // --- Logika Hold & Geser Perlahan secara Real-time ---
+        
+        // Fungsi mendapatkan koordinat x (Mouse atau Sentuhan Jari)
+        function getPositionX(e) {
+            return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+        }
+
+        function touchStart(e) {
+            isDragging = true;
+            startX = getPositionX(e);
+            currentX = startX; // Reset currentX agar tidak melompat jika hanya diklik
+            trackWidth = track.clientWidth;
+            
+            // Matikan transisi CSS dan Timer agar foto bisa mengikuti kursor secara instan tanpa delay
+            clearInterval(autoSlideInterval);
+            track.style.transition = 'none';
+            
+            // Ubah gaya kursor saat ditarik
+            track.classList.add('cursor-grabbing');
+            track.classList.remove('cursor-grab');
+        }
+
+        function touchMove(e) {
+            if (!isDragging) return;
+            
+            currentX = getPositionX(e);
+            const diffX = currentX - startX; // Menghitung berapa piksel digeser
+            
+            // Konversi dari piksel ke persen (karena carousel kita responsif pakai %)
+            const diffPercentage = (diffX / trackWidth) * 100;
+            
+            // Hitung posisi transform saat ini = (Posisi Index Asli) + Pergeseran Jari/Kursor
+            const moveTranslate = (currentIndex * -100) + diffPercentage;
+            
+            // Aplikasikan CSS transform secara instan
+            track.style.transform = `translateX(${moveTranslate}%)`;
+        }
+
+        function touchEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+            
+            // Kembalikan gaya kursor ke kondisi normal
+            track.classList.remove('cursor-grabbing');
+            track.classList.add('cursor-grab');
+            
+            const diffX = currentX - startX;
+            const diffPercentage = (diffX / trackWidth) * 100;
+            
+            // Tentukan apakah pergeseran cukup jauh untuk pindah slide (Batas threshold = 15%)
+            if (diffPercentage < -15 && currentIndex < slidesCount - 1) {
+                // Geser lebih dari 15% ke kiri (Maju ke Slide Berikutnya)
+                currentIndex += 1;
+            } else if (diffPercentage > 15 && currentIndex > 0) {
+                // Geser lebih dari 15% ke kanan (Mundur ke Slide Sebelumnya)
+                currentIndex -= 1;
+            } else if (diffPercentage < -15 && currentIndex === slidesCount - 1) {
+                // Looping ke slide awal jika digeser mentok di ujung akhir
+                currentIndex = 0;
+            } else if (diffPercentage > 15 && currentIndex === 0) {
+                // Looping ke slide akhir jika digeser mentok di ujung awal
+                currentIndex = slidesCount - 1;
+            }
+            
+            // Jika geseran kurang dari 15%, akan memantul kembali secara otomatis berkat fungsi di bawah ini
+            updateSlider();
+            resetAutoSlide();
+        }
+
+        // Event Listeners (HP & Tablet - Layar Sentuh)
+        track.addEventListener('touchstart', touchStart, { passive: true });
+        track.addEventListener('touchmove', touchMove, { passive: true });
+        track.addEventListener('touchend', touchEnd);
+
+        // Event Listeners (PC & Laptop - Kursor Mouse)
+        track.addEventListener('mousedown', touchStart);
+        track.addEventListener('mousemove', touchMove);
+        track.addEventListener('mouseup', touchEnd);
+        track.addEventListener('mouseleave', () => {
+            if (isDragging) touchEnd(); // Lepaskan tarikan/memantul balik jika kursor keluar dari batas foto
+        });
+
+    </script>
+</body>
+</html>
